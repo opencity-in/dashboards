@@ -413,6 +413,7 @@ const authsOf = pts => [...new Set(pts.map(authOf))];     // authorities involve
 function mailText(forUrl, pts) {
   const as = authsOf(pts), A = AUTH[as[0]];
   const L = ["Dear Concerned,", as.length > 1 ? "This submission is addressed to both the Greater Bengaluru Authority (notice No. CC/GBA/PR/304/2026-27) and the Bangalore Development Authority (notification No. BDA/TPM/277807/2026-27/2505), in response to their invitations for suggestions or objections on the Road Circulation Network. Please consider the following my submission." : A.intro, ""];
+  if (as.includes("GBA")) L.push("Name: <YOUR NAME>", "Address: <YOUR ADDRESS>", "");
   pts.forEach(p => {
     const s = p.ids[p.i] && T[p.ids[p.i]].s, gn = s && s.grid_no != null ? s.grid_no : "–";
     L.push("Point " + p.n + ":", "lat: " + p.lat.toFixed(6), "lon: " + p.lon.toFixed(6), AUTH[authOf(p)].where(p), "Grid No: " + gn, "Description: " + PLACEHOLDER, "");
