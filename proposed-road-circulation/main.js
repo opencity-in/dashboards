@@ -5,7 +5,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&a
 const pct = v => Math.round(v * 100) + "%";
 const PREVIEW_PX = 2400, DETAIL_ZOOM = 13.5;
 
-let CFG = { title: "GBA Road Circulation Plan", center: [77.5946, 12.9716], zoom: 10.5, search_viewbox: [77.2, 13.4, 77.95, 12.6],
+let CFG = { title: "Proposed Road Circulation Plan", center: [77.5946, 12.9716], zoom: 10.5, search_viewbox: [77.2, 13.4, 77.95, 12.6],
   tilesets: ["tileset.json", "gba-tileset.zip"], legend: ["legend.json"], boundaries: ["boundaries.json", "boundaries.geojson"] };     // .json first: some static servers can't serve .geojson (HTTP 500)
 let TS = null, ZIP = null, MODE = null, BASE = "";   // tileset.json, JSZip, "folder" | "zip", url prefix of the tileset
 let map = null, gOp = 0.6, tilesReady = false;
@@ -302,9 +302,21 @@ function renderList() {
     }
     box.append(wrap);
   }
+  renderCorps();
   const vis = order.filter(isOn).length;
   $("showAll").hidden = $("hideAll").hidden = PMC();
   $("count").textContent = "· " + vis + " of " + order.length + " visible";
+}
+/* widescreen: corporation on/off checkboxes live under the search box (CSS hides #corps and the list's own toggles on narrow screens) */
+function renderCorps() {
+  const box = $("corps"); box.innerHTML = "";
+  for (const corp of Object.keys(C)) {
+    const l = document.createElement("label"); l.className = "corpck";
+    l.innerHTML = '<input type="checkbox" ' + (C[corp].vis ? "checked" : "") + '><span>' + esc(corp) + '</span>';
+    l.firstChild.onchange = e => { C[corp].vis = e.target.checked; applyAll(); renderList(); };
+    box.append(l);
+  }
+  box.hidden = !Object.keys(C).length;
 }
 $("filter").oninput = renderList;
 $("showAll").onclick = () => { order.forEach(i => (T[i].vis = true)); Object.values(C).forEach(c => (c.vis = true)); applyAll(); renderList(); };

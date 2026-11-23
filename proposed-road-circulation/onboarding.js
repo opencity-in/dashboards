@@ -45,26 +45,29 @@ const HELP_STEPS = [
     map: { center: [77.5946, 12.9716], zoom: 12, basemap: "osm" } },
   { title: "2 · Read the legend",
     text: "Check the legend. Purple roads are proposed; compare them with what already exists on the ground.",
-    highlight: "#pLegend", panel: "legend" },
-  { title: "3 · Adjust the opacity",
+    highlight: ["#bLegend", "#pLegend"], panel: "legend" },
+  { title: "3 · Show or hide corporations",
+    text: "Use the corporation checkboxes under the search box to show or hide the plan for each city corporation. On smaller screens they are in the <b>Layers</b> panel.",
+    highlight: ["#corps", "#bLayers"], panel: null },
+  { title: "4 · Adjust the opacity",
     text: "Use the opacity slider to fade the plan against the current reality, e.g. satellite imagery below.",
-    highlight: "#gop", panel: "layers",
+    highlight: ["#bLayers", "#gop"], panel: "layers",
     map: { basemap: "sat", opacity: 0.6 } },
-  { title: "4 · Spot conflicts",
+  { title: "5 · Spot conflicts",
     text: "Look for proposed alignments that cut through built-up areas, lakes, parks or other conflicts.",
     highlight: { bbox: [77.5402, 12.8621, 77.5425, 12.8643] }, panel: null,
     map: { basemap: "sat", opacity: 0.6 } },
-  { title: "5 · Click a point",
+  { title: "6 · Click a point",
     text: "Click anywhere on the map to get information about that point: the sheet overlay, grid number, corporation and source.",
     highlight: "#card", point: [77.5946, 12.9716], card: "top" },
-  { title: "6 · Add more points",
+  { title: "7 · Add more points",
     text: "Add more points if you want to compare locations side by side or provide feedback relevant to multiple points.",
     highlight: '#card [data-a="add"]', card: "top",
     point: [[77.5946, 12.9716], [77.6010, 12.9780]] },
-  { title: "7 · Send your feedback",
+  { title: "8 · Send your feedback",
     text: "For points under GBA, use the email buttons to draft a message to GBA. \"Email all points\" sends GBA a single email and copies BDA if some of your points fall under BDA. Add your own feedback before sending.",
     highlight: ['#card [data-a="mail1"]', '#card [data-a="mailall"]'], card: "top" },
-  { title: "8 · BDA uses a feedback form",
+  { title: "9 · BDA uses a feedback form",
     text: "BDA collects feedback on its own form rather than by email directly. For points in BDA's area, <b>Download Suggestions Form</b> gives you the official blank form. Fill it in with your details, locations and comments, sign it, then hand it in or email it to <b>bdarmp2041@gmail.com</b> before the deadline.",
     highlight: '#card [data-a="bdaform"]', card: "top",
     point: [77.6858, 12.8288] },
@@ -125,6 +128,11 @@ const HELP_SEEN_KEY = "gba-help-seen";
     return null;
   }
 
+  function rectsOf(h) {                                  // one rect per element when several selectors are given (separate spotlights)
+    if (!Array.isArray(h)) { const r = rectOf(h); return r ? [r] : []; }
+    return h.map(q => rectOf(q)).filter(Boolean);
+  }
+
   function scrollToHighlight(h) {                       // bring DOM targets into view (scrollable panels / small screens)
     if (typeof h !== "string" && !Array.isArray(h)) return;
     const el = [].concat(h).map(q => document.querySelector(q)).find(e => e && !e.hidden && e.getClientRects().length);
@@ -134,8 +142,18 @@ const HELP_SEEN_KEY = "gba-help-seen";
   function place() {
     const s = HELP_STEPS[i]; if (!s) return;
     scrollToHighlight(s.highlight);
-    const r = rectOf(s.highlight), pad = 6;
-    if (r) {
+    const r = rectOf(s.highlight), rs = rectsOf(s.highlight), pad = 6, multi = rs.length > 1;
+    $h("dim").style.display = "none"; $h("spots").innerHTML = "";
+    if (multi) {                                         // several separate spotlights: one SVG dim layer with a hole per element
+      fromPage = false; spot.style.display = "none";
+      const holes = rs.map(q => { const x = q.x - pad, y = q.y - pad, w = q.w + 2 * pad, hh = q.h + 2 * pad, c = 10;
+        return `M${x + c} ${y}h${w - 2 * c}a${c} ${c} 0 0 1 ${c} ${c}v${hh - 2 * c}a${c} ${c} 0 0 1 -${c} ${c}h-${w - 2 * c}a${c} ${c} 0 0 1 -${c} -${c}v-${hh - 2 * c}a${c} ${c} 0 0 1 ${c} -${c}Z`; }).join("");
+      $h("dim").firstElementChild.setAttribute("d", `M0 0H${innerWidth}V${innerHeight}H0Z` + holes);
+      $h("dim").style.display = "block";
+      rs.forEach(q => { const d = document.createElement("div"); d.className = "spot2";
+        Object.assign(d.style, { left: q.x - pad + "px", top: q.y - pad + "px", width: q.w + 2 * pad + "px", height: q.h + 2 * pad + "px" }); $h("spots").append(d); });
+      tour.classList.remove("nohl");
+    } else if (r) {
       if (fromPage) {                                    // first highlight of the tour: start from the whole page and shrink onto the target
         fromPage = false;
         Object.assign(spot.style, { display: "block", transition: "none", left: "0px", top: "0px", width: innerWidth + "px", height: innerHeight + "px" });
@@ -234,5 +252,5 @@ const HELP_SEEN_KEY = "gba-help-seen";
   }, true);
 
   window.startOnboarding = start;                        // handy from the console: startOnboarding(3)
-  if (!seen()) openHelp();
+  openHelp();                                            // shown on every page load
 })();

@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GBA Road Circulation Plan</title>
+<title>Proposed Road Circulation Plan</title>
 <meta name="description" content="Georeferenced scans of the Greater Bengaluru Authority Proposed Circulation Plan, over OpenStreetMap or satellite imagery.">
 <link rel="icon" href="../favicon-32x32.png" sizes="32x32">
 <link rel="icon" href="../favicon-192x192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="../favicon-180x180.png">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WMXSDPD3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 <div id="map"></div>
@@ -17,7 +23,7 @@
 <div id="top">
   <a id="back" href="../">&lt; Back to Opencity Dashboards</a>
   <div id="searchbar" class="float">
-    <span class="ttl">GBA Circulation Plan</span>
+    <span class="ttl">Proposed Road Circulation Plan</span>
     <input id="q" type="search" placeholder="Search a place in Bengaluru" autocomplete="off" enterkeyhint="search">
     <button class="x" id="qclear" title="Clear" hidden>✕</button>
     <button class="sb" id="bLoc" title="My location" aria-label="My location">
@@ -26,14 +32,14 @@
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2.9-1.2 1.8"/><path d="M12 17h.01"/></svg></button>
   </div>
   <div id="results" class="float" hidden></div>
-</div>
-
-<div id="tools">
-  <button class="fab float" id="bLayers" title="Layers &amp; basemap" aria-label="Layers">
-    <svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></button>
-  <button class="fab float" id="bLegend" title="Legend" aria-label="Legend" hidden>
-    <svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></button>
-  <div class="zoomgrp float"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+  <div id="corps" class="float" hidden></div>
+  <div id="tools">
+    <button class="fab float" id="bLayers" title="Layers &amp; basemap" aria-label="Layers">
+      <svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span class="lbl">Layers</span></button>
+    <button class="fab float" id="bLegend" title="Legend" aria-label="Legend" hidden>
+      <svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span class="lbl">Legend</span></button>
+    <div class="zoomgrp float"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+  </div>
 </div>
 
 <!-- hidden menus -->
@@ -75,6 +81,8 @@
 
 <!-- onboarding tour -->
 <div id="tour" hidden>
+  <svg id="dim" style="display:none"><path fill-rule="evenodd"/></svg>
+  <div id="spots"></div>
   <div id="spot"></div>
   <div id="stepCard" class="float" role="dialog" aria-live="polite">
     <div class="dhead"><h3 id="stepTitle"></h3><span class="hint" id="stepCount"></span></div>
