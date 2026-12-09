@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=PT+Sans:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
 <style>
   :root{
     /* --- OpenCity brand (2026 Dashboard Styleguide) --- */
@@ -463,16 +466,16 @@ const bandCol = q => q<=25 ? '#9e2a2b' : q<=50 ? '#e8a020' : q<=75 ? '#b7e4b0' :
 const bandName = q => q<=25 ? 'Poor' : q<=50 ? 'Weak' : q<=75 ? 'Fair' : 'Good';
 
 /* ---------- maps (created once) ---------- */
-/* Basemap — change these two lines to swap style for both maps at once.
-   OpenStreetMap standard: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
-   with {attribution:'© OpenStreetMap', subdomains:'abc', maxZoom:19} */
-const BASEMAP_URL = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-const BASEMAP_OPTS = {attribution:'© OpenStreetMap contributors, © CARTO', subdomains:'abcd', maxZoom:20, detectRetina:true};
+/* Basemap — OpenFreeMap (https://openfreemap.org), vector tiles rendered via MapLibre GL.
+   Swap style: 'liberty', 'bright', 'positron' */
+const BASEMAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
+const BASEMAP_ATTR = '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+const addBasemap = m => L.maplibreGL({style:BASEMAP_STYLE, attribution:BASEMAP_ATTR}).addTo(m);
 
 const map = L.map('map').setView(CITY_DATA[CK].center, CITY_DATA[CK].zoom);
-L.tileLayer(BASEMAP_URL, BASEMAP_OPTS).addTo(map);
+addBasemap(map);
 const catmap = L.map('catmap').setView(CITY_DATA[CK].center, CITY_DATA[CK].zoom);
-L.tileLayer(BASEMAP_URL, BASEMAP_OPTS).addTo(catmap);
+addBasemap(catmap);
 let stopMarkers = [], catMarkers = [], curCat = 'heat';
 let boundaryLayers = [];
 
