@@ -20,7 +20,7 @@
 const HELP_INTRO = {
   title: "Proposed Road Circulation Map - Bengaluru",
   html: `
-    <p>The government has notified Road Circulation Maps inviting suggestions from the public before the final approval. This is an important step in designing mobility solutions for Bengaluru.</p><p>You can use this tool to explore the maps shared by GBA and BDA and share your feedback on email. </p>
+    <p>The government notified Road Circulation Maps inviting suggestions from the public before the final approval. This was an important step in designing mobility solutions for Bengaluru.</p><p>You can use this tool to explore the maps shared by GBA and BDA. The feedback window has now closed.</p>
     <p><button class="btn" id="helpMore" aria-expanded="false" aria-controls="helpMoreBody">Read more</button></p>
     <div id="helpMoreBody" hidden>
     <b>What is a Road Circulation Map?</b>
@@ -28,13 +28,13 @@ const HELP_INTRO = {
     <b>What can you do with this tool?</b>
     <ul>
         <li>Locate your area on the relevant grid and study proposed/existing roads around you. Check which proposed roads already exist on the ground. Identify alignments that cut through builtup areas, lakes, parks or other conflicts. Note mobility gaps: congestion points, unsafe stretches, poor connectivity to public transport</li>
-        <li>Write your suggestions/objections clearly, with specific locations and requests. State whether each point is an objection, a suggestion, or a request for clarity (e.g. existing vs new roads, rationale for new roads). Add evidence if possible – Photos, maps and location details of conflicts or ground conditions</li>
-        <li>Send feedback based on the jurisdiction you fall under — GBA (erstwhile BBMP area) or BDA (surrounding area)</li>
+        <li>Suggestions/objections were to be written clearly, with specific locations and requests. Each point was to state whether it was an objection, a suggestion, or a request for clarity (e.g. existing vs new roads, rationale for new roads). Add evidence if possible – Photos, maps and location details of conflicts or ground conditions</li>
+        <li>Feedback was to be sent based on the jurisdiction — GBA (erstwhile BBMP area) or BDA (surrounding area)</li>
     </ul>
     <b>Government Notifications</b>
-    <p>The Greater Bengaluru Authority (GBA) notified the Road Circulation Map on October 12, 2026, inviting suggestions and objections The Road Circulation Map forms one of the components of the Master Plan under this statutory framework. The Road Circulation Maps can be inspected at all five city corporation offices and online, and written representations go to the Office of the Chief Town Planner, GBA Head Office, NR Square, Bengaluru – 560002 (in person, registered post, or email to gba.masterplan@gmail.com). Deadline: Dec 11, 2026 GBA</p>
-    <p>Bangalore Development Authority (BDA), which covers the surrounding jurisdiction, has its maps online and accepts submissions through its Town Planner Member (bdarmp2041@gmail.com). Deadline: Dec 8th, 2026</p><br>
-    <p><a href="https://citizenmatters.in/bengalurus-road-circulation-plans-have-your-say-to-fix-the-citys-mobility-problems/" target="_blank">Click here</a> for more details about the proposal and the feedback process.</p>
+    <p>The Greater Bengaluru Authority (GBA) notified the Road Circulation Map on October 12, 2026, inviting suggestions and objections. The Road Circulation Map forms one of the components of the Master Plan under this statutory framework. The Road Circulation Maps can be inspected at all five city corporation offices and online, and written representations were to be sent to the Office of the Chief Town Planner, GBA Head Office, NR Square, Bengaluru – 560002 (in person, registered post, or email to gba.masterplan@gmail.com). The deadline was Dec 11, 2026.</p>
+    <p>Bangalore Development Authority (BDA), which covers the surrounding jurisdiction, had its maps online and accepted submissions through its Town Planner Member (bdarmp2041@gmail.com). The deadline was Dec 8, 2026.</p><br>
+    <p><a href="https://citizenmatters.in/bengalurus-road-circulation-plans-have-your-say-to-fix-the-citys-mobility-problems/" target="_blank">Click here</a> for more details about the proposal and the feedback process that was followed.</p>
     </div>`,
 };
 
@@ -61,16 +61,9 @@ const HELP_STEPS = [
     text: "Click anywhere on the map to get information about that point: the sheet overlay, grid number, corporation and source.",
     highlight: "#card", point: [77.5946, 12.9716], card: "top" },
   { title: "7 · Add more points",
-    text: "Add more points if you want to compare locations side by side or provide feedback relevant to multiple points.",
+    text: "Add more points if you want to compare locations side by side or note observations relevant to multiple points.",
     highlight: '#card [data-a="add"]', card: "top",
     point: [[77.5946, 12.9716], [77.6010, 12.9780]] },
-  { title: "8 · Send your feedback",
-    text: "For points under GBA, use the email buttons to draft a message to GBA. \"Email all points\" sends GBA a single email and copies BDA if some of your points fall under BDA. Add your own feedback before sending.",
-    highlight: ['#card [data-a="mail1"]', '#card [data-a="mailall"]'], card: "top" },
-  { title: "9 · BDA uses a feedback form",
-    text: "BDA collects feedback on its own form rather than by email directly. For points in BDA's area, <b>Download Suggestions Form</b> gives you the official blank form. Fill it in with your details, locations and comments, sign it, then hand it in or email it to <b>bdarmp2041@gmail.com</b> before the deadline.",
-    highlight: '#card [data-a="bdaform"]', card: "top",
-    point: [77.6858, 12.8288] },
 ];
 
 //const HELP_TIPS = [

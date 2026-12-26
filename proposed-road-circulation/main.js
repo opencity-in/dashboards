@@ -339,7 +339,7 @@ const AUTH = {
 const authOf = p => (p.ids.length ? (T[p.ids[0]].s.authority || "GBA") : (p.corp === "BDA" ? "BDA" : "GBA"));
 const sname = id => (T[id] && T[id].s.authority === "BDA" && T[id].s.grid_no != null) ? "BDA Grid " + T[id].s.grid_no : id;      // BDA scans are one page per grid: show the grid, not 'p1'
 const spage = id => (T[id].s.authority === "BDA") ? "" : ' <span class="hint">p' + esc(T[id].s.citation.page) + '</span>';
-const mailOpen = a => new Date() < AUTH[a].until;       // GBA takes email; BDA takes its own printed form (bda-feedback-form.pdf, downloaded blank)
+const mailOpen = a => false;   // email flow disabled: both consultation windows have closed (code kept for reference)       // GBA takes email; BDA takes its own printed form (bda-feedback-form.pdf, downloaded blank)
 const PLACEHOLDER = "<YOUR SUGGESTION OR OBJECTION OR DESCRIPTION OF POINT>";
 let P = [], act = -1, addMode = false, nextN = 1;
 const centroid = s => [s.coordinates.reduce((a, c) => a + c[0], 0) / s.coordinates.length, s.coordinates.reduce((a, c) => a + c[1], 0) / s.coordinates.length];
@@ -501,13 +501,7 @@ function renderCard() {
       '<div class="acts">' + (PMC() ? '' : '<button class="btn' + (isSolo(id) ? " primary" : "") + '" data-a="solo" title="Toggle: show only this sheet, click again to bring the others back">Only this sheet</button>' +
       '<button class="btn" data-a="hide">' + (t.vis ? "Hide" : "Show") + '</button>' +
       '<label class="hint" style="display:flex;gap:6px;align-items:center">Opacity <input type="range" min="0" max="1" step="0.01" value="' + t.op + '"></label>') + '</div>' : '') +
-    (mailOpen(au) ? '<div class="sub2">' + (au === "BDA" ? "Submit to BDA" : "Email your suggestion or objection") + '</div>' +
-    '<div class="acts">' + (au === "BDA" ? '<a class="btn primary" data-a="bdaform" href="bda-feedback-form.pdf" download="BDA-suggestions-form.pdf">Download Suggestions Form</a><a class="btn primary" data-a="bdamail" href="#">Draft email</a>'
-      : '<a class="btn primary" data-a="mail1" href="#">Email this point</a>') +
-      (canMailAll ? '<a class="btn primary" data-a="mailall" href="#">Email all points (' + same.length + ')</a>' : '') +
-      (au === "GBA" ? '<button class="btn" data-a="copy">Copy text</button>' : '') + '</div>' +
-    '<div class="hint" style="margin-top:6px">' + (au === "BDA" ? 'BDA takes comments on its official form: download the blank form, fill and sign it, and hand it in, or use Draft email and attach the filled form (sent to ' + AUTH.BDA.to + '). ' : 'Open a draft email to send to GBA. Add your suggestions or objections within the email. ') +
-      (canMailAll && same.some(q => authOf(q) === "BDA") ? '“Email all points” goes to GBA with BDA in CC. ' : '') + 'Deadline ' + AUTH[au].untilText + '.</div>' : '');
+    '<div class="hint" style="margin-top:10px">The public consultation for ' + au + ' closed on ' + AUTH[au].untilText + '. Submissions are no longer being accepted.</div>';
   card.querySelector(".x").onclick = clearSelection;
   card.querySelectorAll("[data-p]").forEach(b => (b.onclick = () => { act = +b.dataset.p; addMode = false; afterPointChange(); }));
   card.querySelectorAll(".chip[data-i]").forEach(b => (b.onclick = () => { p.i = +b.dataset.i; afterPointChange(); }));
